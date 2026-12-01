@@ -1,0 +1,62 @@
+
+/usar-agente pokedex-auditor "Audita la búsqueda por ID: normalización, ceros iniciales, navegación a la página correcta y 404"
+/usar-agente pokedex-auditor "Contrasta la búsqueda exacta sin * y los patrones con * con README.md y AGENTS.md"
+/usar-agente pokedex-auditor "Revisa la paginación, los offsets de 28 y la validación del campo Ir"
+/usar-agente pokedex-auditor "Audita los estados de carga, red y 5xx y la recuperación tras un error"
+/usar-agente pokedex-auditor "Busca incumplimientos del contrato y huecos de cobertura E2E; cita severidad y ruta/línea"
+
+/usar-agente pokedex-e2e-planner "Propón un E2E para el catálogo cuando hay más de 2000 Pokémon"
+/usar-agente pokedex-e2e-planner "Revisa la cobertura de búsqueda por ID y propone casos para IDs inexistentes"
+/usar-agente pokedex-e2e-planner "Diseña escenarios con mocks para patrones con * al inicio, en medio y con fragmentos fuera de orden"
+/usar-agente pokedex-e2e-planner "Propón pruebas para errores de red y 5xx al cargar el catálogo, indicando el resultado visible"
+/usar-agente pokedex-e2e-planner "Compara la cobertura E2E actual de paginación y selección; enumera huecos con precondición, mock y aserción"
+
+/usar-agente pokedex-accessibility-reviewer "Revisa el foco y la navegación por teclado al recorrer coincidencias"
+/usar-agente pokedex-accessibility-reviewer "Audita nombres accesibles y aria-describedby del campo de búsqueda"
+/usar-agente pokedex-accessibility-reviewer "Evalúa si el resaltado de selección se distingue en tema claro y oscuro"
+/usar-agente pokedex-accessibility-reviewer "Revisa si role=status anuncia la página y el rango después de buscar un Pokémon de otra página"
+/usar-agente pokedex-accessibility-reviewer "Revisa teclado y foco al ocultarse los controles de paginación en los límites"
+
+/usar-agente pokedex-search-flow-reviewer "Revisa que las búsquedas de texto sin * sean exactas y no muestren sugerencias tras un 404"
+/usar-agente pokedex-search-flow-reviewer "Comprueba la búsqueda por ID, incluidos los ceros iniciales, y el resaltado del resultado"
+/usar-agente pokedex-search-flow-reviewer "Audita patrones con * al inicio, en medio, al final y con varios fragmentos; señala casos sin cobertura"
+/usar-agente pokedex-search-flow-reviewer "Revisa las carreras de búsqueda y si las respuestas antiguas pueden sobrescribir la consulta actual"
+/usar-agente pokedex-search-flow-reviewer "Propón escenarios E2E con mocks para búsqueda exacta, IDs y patrones, sin editar ni ejecutar pruebas"
+
+/usar-agente pokedex-live-smoke-tester "Inspecciona la vista inicial y describe título, contador, lista y ficha"
+/usar-agente pokedex-live-smoke-tester "Busca el Pokémon 25 y describe la ficha y el botón resaltado"
+/usar-agente pokedex-live-smoke-tester "Busca Mew por nombre y describe el resultado observado"
+/usar-agente pokedex-live-smoke-tester "Prueba Random, alterna a tema oscuro y vuelve al tema claro"
+/usar-agente pokedex-live-smoke-tester "Busca el ID 999999 e informa del mensaje mostrado y de si queda una ficha anterior"
+
+/usar-agente pokedex-e2e-runner "Ejecuta toda la suite E2E e informa tests pasados, fallidos y omitidos"
+/usar-agente pokedex-e2e-runner "Ejecuta la suite completa y destaca los resultados de búsqueda por ID y 404"
+/usar-agente pokedex-e2e-runner "Ejecuta E2E y detalla los fallos relacionados con patrones de asteriscos"
+/usar-agente pokedex-e2e-runner "Ejecuta E2E y entrega la matriz de cobertura de requisitos definida en sus instrucciones"
+
+Agentes y/o comandos
+/inventario
+/inventario agentes
+/inventario comandos
+
+Agentes pokedex-auditor, pokedex-e2e-planner y pokedex-accessibility-reviewer
+/revision-pokedex
+
+Checklist resultados y evidencia
+/aceptacion
+
+Abrir en Chromium
+/abrir-pokedex
+
+npm run dev y Abrir en Chromium
+/ejecutar-pokedex
+
+ejecutar e2e e informar cobertura (agente pokedex-e2e-runner)
+/e2e-pokedex
+
+comprobacion manual interfaz (agente pokedex-live-smoke-tester)
+/smoke-pokedex
+
+verificar busqueda local con playwright MCP
+/verificar-busqueda Pikachu ficha
+/verificar-busqueda noexiste123 404

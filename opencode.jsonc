@@ -1,0 +1,26 @@
+// Configuración LOCAL OpenCode 1. Sin credenciales. Revisar políticas antes de ejecutar MCP.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "edit": "ask",
+    "bash": "ask"
+  },
+  "mcp": {
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true
+    },
+    "playwright": {
+      "type": "local",
+      "command": [
+		"C:\\Users\\DLMO\\OneDrive - GFT Technologies SE\\gft_dev\\tools\\node-v24.22.1-win-x64\\node.exe",
+		"C:\\Users\\DLMO\\AppData\\Local\\npm-cache\\_npx\\381cec31605a419a\\node_modules\\@playwright\\mcp\\cli.js",
+		"--isolated",
+		"--executable-path",
+		"C:\\Users\\DLMO\\OneDrive - GFT Technologies SE\\Documents\\GFTCourses\\OpenCode\\OpenCodePortable\\tools\\playwright\\chrome\\chrome.exe"
+      ],
+      "enabled": true
+    }
+  }
+}
